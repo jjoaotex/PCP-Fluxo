@@ -11,6 +11,8 @@ Criei o sistema a partir da rotina de PCP de uma fábrica real. Neste estudo de 
 
 **[Abrir a demonstração](https://jjoaotex.github.io/PCP-Fluxo/demo/)** · [Metodologia](docs/metodologia.md) · [Como foi feito](docs/como-foi-feito.md)
 
+Por **[João Victor Oliveira Teixeira](https://www.linkedin.com/in/jo%C3%A3o-victor-oliveira-teixeira-786aa0258/)**
+
 ![Painel geral do sistema](docs/img/01-painel-geral.png)
 
 ## O problema
@@ -118,4 +120,4 @@ Projeto publicado para portfólio. O código pode ser lido e executado para aval
 
 ## Autor
 
-[jjoaotex](https://github.com/jjoaotex)
+**João Victor Oliveira Teixeira**, analista de PCP · [LinkedIn](https://www.linkedin.com/in/jo%C3%A3o-victor-oliveira-teixeira-786aa0258/) · [GitHub](https://github.com/jjoaotex)

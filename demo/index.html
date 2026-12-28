@@ -613,7 +613,7 @@
 <body class="min-h-screen">
 <div class="shell">
 <aside id="appBar" class="side" aria-label="Áreas do PCP">
-  <a href="#inicio" class="brand" aria-label="Fluxo PCP · Fábrica Modelo: abrir o Painel geral">
+  <a href="#inicio" class="brand" aria-label="Fluxo PCP · Empresa FLUXO: abrir o Painel geral">
     <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#E8833A"/>
       <rect x="8.5" y="6" width="20.5" height="27" rx="2" fill="#fff"/>
       <path d="M11.5 11.5h14.5M11.5 15.5h14.5M11.5 19.5h11" stroke="#F2C9A8" stroke-width="1.7" stroke-linecap="round"/>
@@ -1162,7 +1162,7 @@ window.DDImport = function() {
   };
   const limpa = s => String(s ?? "").replace(/\s+/g, " ").trim();
   const normH = s => String(s ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
-  const chaveProd = s => String(s ?? "").toUpperCase().replace(/\s*-\s*(FÁBRICA MODELO|DIVERSOS)\s*\([^)]*\)\s*$/, "").replace(/^\s*-\s*/, "").replace(/\s+/g, " ").trim();
+  const chaveProd = s => String(s ?? "").toUpperCase().replace(/\s*-\s*(EMPRESA FLUXO|DIVERSOS)\s*\([^)]*\)\s*$/, "").replace(/^\s*-\s*/, "").replace(/\s+/g, " ").trim();
   const nomeCli = s => limpa(s).toUpperCase();
   const codLimpo = s => limpa(s).replace(/^'/, "").replace(/^0+/, "");
   function num(v) {
@@ -2735,7 +2735,7 @@ window.DDImport = function() {
     Contagem: [ "Código", "Produto", "Unidade", "Qtd contada", "Data da contagem", "Saldo no sistema na data" ],
     "Situação": [ "Pedido", "Situação" ]
   };
-  const COMO_USAR = [ [ "Modelo padrão do Dashboard de Previsão de Demanda - Fábrica Modelo" ], [ "" ], [ 'Como atualizar: preencha (ou cole) os dados nas abas que quiser atualizar e importe este arquivo no dashboard, no botão "Importar / exportar dados".' ], [ "Não precisa preencher todas as abas: aba vazia é ignorada. A primeira linha de cada aba (cabeçalho) não pode mudar de nome." ], [ "" ], [ "Pedidos: uma linha por item de pedido. Obrigatórias: Numeropedido, data, nomeproduto e quant_pedido." ], [ "  - Se o pedido já existe na base, vale a versão importada: todos os itens dele são substituídos. Por isso mande o pedido inteiro." ], [ '  - SITUACAO: FECHADO = faturado; ABERTO = em carteira. tipo "Pendente" = pedido pendente. quantidade_restante_faturar = quanto falta faturar.' ], [ "  - Recomendadas: codproduto, Valor_Total, UF, Nome_Avulso e CPF_CGC (o CNPJ junta as filiais do mesmo cliente), grupo e subgrupo." ], [ "Produção: uma linha por entrada de produção (bipagem). Obrigatórias: Data, Produto e Entradas. Os dias do arquivo substituem a produção já registrada nesses dias." ], [ "Estoque: Código, Nome, Unidade e Saldo Atual. Substitui o estoque inteiro." ], [ "Contagem: Código (ou Produto), Qtd contada e Data da contagem. Vale a contagem mais recente de cada produto." ], [ "Situação: um pedido por linha, com Pedido e Situação (Aberto ou Fechado). Fechado = faturado: o pedido sai da carteira." ], [ "" ], [ "As exportações do ERP (GridResultados de pedidos, base de bipagem e Estoque_*.xlsx) também podem ser importadas direto, sem passar por este modelo." ] ];
+  const COMO_USAR = [ [ "Modelo padrão do Dashboard de Previsão de Demanda - Empresa FLUXO" ], [ "" ], [ 'Como atualizar: preencha (ou cole) os dados nas abas que quiser atualizar e importe este arquivo no dashboard, no botão "Importar / exportar dados".' ], [ "Não precisa preencher todas as abas: aba vazia é ignorada. A primeira linha de cada aba (cabeçalho) não pode mudar de nome." ], [ "" ], [ "Pedidos: uma linha por item de pedido. Obrigatórias: Numeropedido, data, nomeproduto e quant_pedido." ], [ "  - Se o pedido já existe na base, vale a versão importada: todos os itens dele são substituídos. Por isso mande o pedido inteiro." ], [ '  - SITUACAO: FECHADO = faturado; ABERTO = em carteira. tipo "Pendente" = pedido pendente. quantidade_restante_faturar = quanto falta faturar.' ], [ "  - Recomendadas: codproduto, Valor_Total, UF, Nome_Avulso e CPF_CGC (o CNPJ junta as filiais do mesmo cliente), grupo e subgrupo." ], [ "Produção: uma linha por entrada de produção (bipagem). Obrigatórias: Data, Produto e Entradas. Os dias do arquivo substituem a produção já registrada nesses dias." ], [ "Estoque: Código, Nome, Unidade e Saldo Atual. Substitui o estoque inteiro." ], [ "Contagem: Código (ou Produto), Qtd contada e Data da contagem. Vale a contagem mais recente de cada produto." ], [ "Situação: um pedido por linha, com Pedido e Situação (Aberto ou Fechado). Fechado = faturado: o pedido sai da carteira." ], [ "" ], [ "As exportações do ERP (GridResultados de pedidos, base de bipagem e Estoque_*.xlsx) também podem ser importadas direto, sem passar por este modelo." ] ];
   function folha(nome, aoa, datas, larg) {
     const ws = XLSX.utils.aoa_to_sheet(aoa);
     if (datas) for (let r = 1; r < aoa.length; r++) for (const c of datas) {

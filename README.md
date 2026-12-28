@@ -1,13 +1,13 @@
-# Fluxo PCP: planejamento e controle da produção
+# Estudo de caso PCP - Empresa fictícia FLUXO
 
 ![JavaScript](https://img.shields.io/badge/JavaScript-sem_framework-f0db4f)
 ![Cloudflare](https://img.shields.io/badge/original-Cloudflare_Pages_+_D1-f38020)
 ![Dados](https://img.shields.io/badge/dados-100%25_fict%C3%ADcios-2ea44f)
-[![Testes](https://github.com/jjoaotex/fluxo-pcp/actions/workflows/testes.yml/badge.svg)](https://github.com/jjoaotex/fluxo-pcp/actions/workflows/testes.yml)
+[![Testes](https://github.com/jjoaotex/estudo-de-caso-pcp-empresa-ficticia-fluxo/actions/workflows/testes.yml/badge.svg)](https://github.com/jjoaotex/estudo-de-caso-pcp-empresa-ficticia-fluxo/actions/workflows/testes.yml)
 
 **O que produzir, quanto, em que dia e em qual mesa, e o que falta de material para isso acontecer?** Este sistema responde a essas perguntas para uma fábrica de embalagens para doces, do pedido do cliente até a caixa pronta.
 
-Criei o sistema a partir da rotina de PCP de uma fábrica real. Esta é uma versão de demonstração: **clientes, pedidos, pessoas, metas, custos e nomes de produtos são inventados**.
+Criei o sistema a partir da rotina de PCP de uma fábrica real. Neste estudo de caso ele roda na **FLUXO, uma empresa fictícia**: **clientes, pedidos, pessoas, metas, custos e nomes de produtos são inventados**.
 
 ![Painel geral do sistema](docs/img/01-painel-geral.png)
 

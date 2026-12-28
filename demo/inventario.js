@@ -52,9 +52,9 @@ window.DDInv = function() {
     const d = new Date(EPOCH + Math.floor(s) * DIA);
     return `${d.getUTCFullYear()}-${p2(d.getUTCMonth() + 1)}-${p2(d.getUTCDate())}`;
   };
-  const chaveProd = s => String(s ?? "").toUpperCase().replace(/\s*-\s*(FÁBRICA MODELO|DIVERSOS)\s*\([^)]*\)\s*$/, "").replace(/^\s*-\s*/, "").replace(/\s+/g, " ").trim();
+  const chaveProd = s => String(s ?? "").toUpperCase().replace(/\s*-\s*(EMPRESA FLUXO|DIVERSOS)\s*\([^)]*\)\s*$/, "").replace(/^\s*-\s*/, "").replace(/\s+/g, " ").trim();
   const codLimpo = s => String(s ?? "").replace(/\s+/g, " ").trim().replace(/^'/, "").replace(/^0+/, "");
-  const nomeTela = n => String(n || "").replace(/\s+-\s+FÁBRICA MODELO\s*$/i, "");
+  const nomeTela = n => String(n || "").replace(/\s+-\s+EMPRESA FLUXO\s*$/i, "");
   const nomeCompleto = it => it.t ? `${it.n} (${it.t})` : it.n;
   function num(v) {
     if (typeof v === "number") return isFinite(v) ? v : NaN;
@@ -832,7 +832,7 @@ window.DDInv = function() {
     }));
     if (!rows.length) throw new Error("nenhum produto nesse filtro");
     if (rows.length > 3e3 && !confirm(`São ${f0(rows.length)} produtos (muitas páginas). Imprimir assim mesmo?`)) return;
-    const html = `<div class="pg"><div class="pcab"><div><div class="pmin">FÁBRICA MODELO · INVENTÁRIO</div><div class="ptit">FOLHA DE CONTAGEM — ${esc((H.nome || "").toUpperCase())}</div></div><div class="pnum">${brData(H.data)}</div></div>\n      <table class="pinfo"><tr><td><b>Local:</b> ______________________</td><td><b>${esc(ROD[H.rodada || 1])}</b></td><td><b>Tipo:</b> ${esc(UI.folhaTipo || "todos do inventário")}</td><td><b>Itens:</b> ${f0(rows.length)}</td></tr></table>\n      <table class="plin"><thead><tr><th>#</th><th>Cód.</th><th>Produto</th><th>Un.</th><th class="pf">Contado</th><th class="pf">Obs.</th></tr></thead>\n      <tbody>${rows.map((it, i) => `<tr><td>${i + 1}</td><td>${esc(it.c)}</td><td>${esc(nomeTela(it.n))}</td><td>${esc(it.u)}</td><td></td><td></td></tr>`).join("")}\n      ${Array.from({
+    const html = `<div class="pg"><div class="pcab"><div><div class="pmin">EMPRESA FLUXO · INVENTÁRIO</div><div class="ptit">FOLHA DE CONTAGEM — ${esc((H.nome || "").toUpperCase())}</div></div><div class="pnum">${brData(H.data)}</div></div>\n      <table class="pinfo"><tr><td><b>Local:</b> ______________________</td><td><b>${esc(ROD[H.rodada || 1])}</b></td><td><b>Tipo:</b> ${esc(UI.folhaTipo || "todos do inventário")}</td><td><b>Itens:</b> ${f0(rows.length)}</td></tr></table>\n      <table class="plin"><thead><tr><th>#</th><th>Cód.</th><th>Produto</th><th>Un.</th><th class="pf">Contado</th><th class="pf">Obs.</th></tr></thead>\n      <tbody>${rows.map((it, i) => `<tr><td>${i + 1}</td><td>${esc(it.c)}</td><td>${esc(nomeTela(it.n))}</td><td>${esc(it.u)}</td><td></td><td></td></tr>`).join("")}\n      ${Array.from({
       length: 12
     }, () => "<tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>").join("")}</tbody></table>\n      <div class="pass"><div>Contado por</div><div>Conferido por</div><div>Data / hora</div></div></div>`;
     let box = document.getElementById("opsPrint");

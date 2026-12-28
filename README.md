@@ -9,6 +9,8 @@
 
 Criei o sistema a partir da rotina de PCP de uma fábrica real. Neste estudo de caso ele roda na **FLUXO, uma empresa fictícia**: **clientes, pedidos, pessoas, metas, custos e nomes de produtos são inventados**.
 
+**[Abrir a demonstração](https://jjoaotex.github.io/estudo-de-caso-pcp-empresa-ficticia-fluxo/demo/)** · [Metodologia](docs/metodologia.md) · [Como foi feito](docs/como-foi-feito.md)
+
 ![Painel geral do sistema](docs/img/01-painel-geral.png)
 
 ## O problema
